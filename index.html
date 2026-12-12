@@ -662,6 +662,8 @@
     object-fit: cover; /* Change to 'contain' if you don't want the image cropped */
 }
 
+  .pc-icon iframe { width: 100%; height: 100%; border: 0; border-radius: 4px; }
+
   .pc-title {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.15rem;
@@ -1577,7 +1579,7 @@
         </div>
       </div>
       <div class="project-card fade-up">
-        <div class="pc-icon">🌡️</div>
+        <div class="pc-icon"><img src="dc-motor-speed-control.jpg" alt="Temperature-based DC motor speed control setup"></div>
         <div class="pc-title">Temperature-Based DC Motor Speed Control</div>
         <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);margin:-0.2rem 0 0.6rem">Course Project · RUET</div>
         <p class="pc-desc">An Arduino Uno-based system that adjusts the speed of a DC motor according to the temperature measured by a sensor.</p>
@@ -1588,7 +1590,7 @@
         </div>
       </div>
       <div class="project-card fade-up">
-        <div class="pc-icon">⚡</div>
+        <div class="pc-icon"><iframe src="https://www.youtube-nocookie.com/embed/98zDBAIcMY0" title="Buck-Boost Converter Circuit with 555 Timer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <div class="pc-title">Buck-Boost Converter with a 555 Timer</div>
         <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);margin:-0.2rem 0 0.6rem">Course Project · RUET</div>
         <p class="pc-desc">A hardware buck-boost DC-DC converter circuit in which a 555 timer generates the switching signal.</p>
