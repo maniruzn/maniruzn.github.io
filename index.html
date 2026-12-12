@@ -7,32 +7,1016 @@
 <meta name="description" content="Md Maniruz Zaman, Senior Lecturer in Electrical and Electronic Engineering at Uttara University, Bangladesh. Research in power electronics, cyber-physical power systems, renewable energy, and machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+  :root {
+    --cream: #F7F4EE;
+    --ink: #1A1714;
+    --muted: #6B6560;
+    --accent: #2D5F8A;
+    --accent-light: #4A89BF;
+    --accent-warm: #C4853A;
+    --line: rgba(26,23,20,0.12);
+    --card-bg: #FFFFFF;
+    --tag-bg: #EAF2F8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(247,244,238,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+ .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 2px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #EAF2F8 0%, #d4e8f5 50%, #c2ddf0 100%);
+  }
+
+  .hero-photo-ring {
+    position: relative;
+    z-index: 2;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 12px rgba(45,95,138,0.08), 0 0 0 24px rgba(45,95,138,0.04);
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+.hero-photo-placeholder{
+  width:280px;
+  height:280px;
+  overflow: hidden;
+  border-radius:50%;
+}
+
+.hero-photo-placeholder img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+}
+
+  .hero-photo-placeholder span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-float-card {
+    position: absolute;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 1rem 1.4rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    z-index: 3;
+  }
+
+  .hero-float-card.card-1 {
+    bottom: 10%;
+    left: 6%;
+  }
+
+  .hero-float-card.card-2 {
+    top: 16%;
+    right: 6%;
+  }
+
+  .float-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .float-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .float-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-bio {
+    font-size: 1.08rem;
+    line-height: 1.9;
+    color: var(--ink);
+    font-weight: 300;
+  }
+
+  .about-bio p + p { margin-top: 1.2rem; }
+
+  .about-bio strong { font-weight: 500; color: var(--accent); }
+
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .stat-item {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    color: var(--accent);
+    line-height: 1;
+    font-weight: 300;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: white; }
+
+  .edu-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .edu-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    padding-top: 0.25rem;
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 0.9rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-detail {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .edu-badge {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--cream); }
+
+  .research-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .research-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 2rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .research-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .research-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.09); }
+  .research-card:hover::after { transform: scaleX(1); }
+
+  .rc-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+  }
+
+  .rc-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+  }
+
+  .rc-period {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .rc-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: white; }
+
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pub-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .pub-item:last-child { border-bottom: none; }
+
+  .pub-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--line);
+    font-weight: 300;
+    line-height: 1;
+    padding-top: 0.2rem;
+  }
+
+  .pub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+
+  .pub-authors {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .pub-authors strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .pub-venue {
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 0.6rem;
+  }
+
+  .pub-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .pub-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    background: var(--tag-bg);
+    color: var(--accent);
+    border-radius: 2px;
+  }
+
+  .pub-tag.highlighted {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* ── PUBLICATION GROUPS ── */
+  .pub-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2.6rem 0 0.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+  }
+  .pub-group-title:first-child { margin-top: 0; }
+  .pub-group-title .count { color: var(--muted); }
+  .pub-venue a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .pub-doi { font-family: 'DM Mono', monospace; font-size: 0.72rem; font-style: normal; }
+
+  /* ── VISITOR MAP ── */
+  .visitors {
+    background: white;
+    border-top: 1px solid var(--line);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+  .visitors-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .visitors img { max-width: 100%; height: auto; }
+  .visitors-link {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 1.8rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+
+  .pc-icon {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+  }
+
+  .pc-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Change to 'contain' if you don't want the image cropped */
+}
+
+  .pc-icon iframe { width: 100%; height: 100%; border: 0; border-radius: 4px; }
+
+  .pc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .pc-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .pc-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: white; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .skill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .skill-name {
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .skill-bar-wrap {
+    width: 100px;
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: 2px;
+    animation: barGrow 1.2s ease forwards;
+  }
+
+  @keyframes barGrow {
+    from { width: 0; }
+  }
+
+  /* ── PROFESSIONAL EXPERIENCE ── */
+  #experience { background: white; }
+
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin-bottom: 0.2rem;
+  }
+
+  .exp-org {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--cream); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .gallery-item {
+    margin: 0;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+
+  .gallery-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--tag-bg);
+  }
+
+  .gallery-item figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted, #555);
+  }
+
+  .gallery-item figcaption strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink, #1a1a1a);
+    margin-bottom: 0.2rem;
+  }
+
+  @media (max-width: 1000px) { .gallery-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  #contact .section-title { color: var(--cream); }
+  #contact .section-num { color: var(--accent-light); }
+  #contact .section-header { border-color: rgba(247,244,238,0.12); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-tagline em { color: var(--accent-light); font-style: italic; }
+
+  .contact-sub {
+    font-size: 0.9rem;
+    color: rgba(247,244,238,0.55);
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(247,244,238,0.1);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent-light);
+    background: rgba(74,137,191,0.08);
+  }
+
+  .cl-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(74,137,191,0.15);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cl-icon svg { width: 18px; height: 18px; stroke: var(--accent-light); fill: none; stroke-width: 1.5; }
+
+  .cl-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.4);
+    display: block;
+    margin-bottom: 0.1rem;
+  }
+
+  .cl-value {
+    font-size: 0.9rem;
+    color: var(--cream);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(247,244,238,0.06);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(247,244,238,0.3);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { 
+    padding: 0.5rem 0.7rem; 
+    flex-direction: column; 
+    gap: 0rem;
+  }
+.nav-logo{font-size: 1rem; margin-bottom: 2px; line-height: 1;}
+  .nav-links { 
+    gap: 0.5rem; 
+    flex-wrap: wrap; 
+    justify-content: center;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .nav-links a {
+    font-size: 0.5rem; 
+    letter-spacing: 0.05em;
+  }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .hero-right { height: 320px; }
+    .section-inner { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .research-grid, .projects-grid, .skills-grid, .gallery-grid { grid-template-columns: 1fr; }
+    .edu-item, .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
 </head>
 <body>
 
-<script>
-  // Old one-page links (e.g. /#gallery) go to the new pages
-  (function () {
-    var map = { education:'education.html', experience:'experiences.html', experiences:'experiences.html',
-      research:'research.html', publications:'publications.html', projects:'projects.html',
-      gallery:'gallery.html', contact:'contact.html' };
-    var h = location.hash.replace('#','');
-    if (map[h]) location.replace(map[h]);
-  })();
-</script>
 <!-- NAV -->
 <nav>
-  <div class="nav-logo"><a href="index.html">Md Maniruz Zaman</a></div>
+  <div class="nav-logo">Md Maniruz Zaman</div>
   <ul class="nav-links">
-    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
-    <li><a href="education.html">Education</a></li>
-    <li><a href="experiences.html">Experiences</a></li>
-    <li><a href="research.html">Research</a></li>
-    <li><a href="publications.html">Publications</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experiences</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -55,8 +1039,8 @@
       <span class="badge">Radar System</span>
     </div>
     <div class="hero-cta">
-      <a href="contact.html" class="btn-primary">Get In Touch</a>
-      <a href="publications.html" class="btn-outline">View Publications</a>
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="#publications" class="btn-outline">View Publications</a>
     </div>
   </div>
   <div class="hero-right">
@@ -136,6 +1120,700 @@
   </div>
 </section>
 
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-timeline">
+       <div class="edu-item fade-up">
+        <div class="edu-year">May 2025 – Ongoing</div>
+        <div>
+          <div class="edu-degree">M.S. in Electrical & Electronic Engineering</div>
+          <div class="edu-school">Bangladesh University of Engineering & Technology, Bangladesh</div>
+          <div class="edu-detail">
+            Supervisor: Prof. Dr. Muhammad Anisuzzaman Talukder
+          </div>
+        </div>
+      </div>
+      <div class="edu-item fade-up">
+        <div class="edu-year">Jan. 2018 – Oct. 2023</div>
+        <div>
+          <div class="edu-degree">B.S. in Electrical & Electronic Engineering</div>
+          <div class="edu-school">Rajshahi University of Engineering & Technology, Bangladesh</div>
+          <div class="edu-detail">
+            CGPA: 3.83 / 4.00<br>
+            Thesis: "Performance Enhancement of Adaptive Cruise Control Using Frequency Modulated Continuous Wave Radar"<br>
+            Resulted in <strong>two IEEE conference papers</strong> and a <strong>2026 journal article</strong>.<br>
+            Supervisor: Prof. Dr. Md. Selim Hossain
+          </div>
+          <span class="edu-badge">Graduated with Distinction</span>
+          <span class="edu-badge">Class Rank: 6th of 118</span>
+        </div>
+      </div>
+      <div class="edu-item fade-up">
+        <div class="edu-year">Jul. 2017</div>
+        <div>
+          <div class="edu-degree">Higher Secondary Certificate</div>
+          <div class="edu-school">Ghatail Cantonment College, Bangladesh</div>
+          <div class="edu-detail">
+            GPA: 5.00 / 5.00 <br>
+          </div>
+          <span class="edu-badge">Science Group</span>
+          <span class="edu-badge">Dhaka Board</span>
+        </div>
+      </div>
+      <div class="edu-item fade-up">
+        <div class="edu-year">May 2015</div>
+        <div>
+          <div class="edu-degree">Secondary School Certificate</div>
+          <div class="edu-school">Sandhanpur Gano High School & College, Bangladesh</div>
+          <div class="edu-detail">
+            GPA: 5.00 / 5.00<br>
+          </div>
+          <span class="edu-badge">Science Group</span>
+          <span class="edu-badge">Dhaka Board</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH EXPERIENCE -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Research Experience</h2>
+    </div>
+    <div class="research-grid">
+     <div class="research-card fade-up">
+  <div class="rc-org">Collaborative Research · 2026</div>
+  <div class="rc-role">Lead Author</div>
+  <div class="rc-period">Uttara University &amp; BUET, Bangladesh</div>
+  <p class="rc-desc">
+    Developed a <strong>leakage-aware hierarchical machine-learning framework</strong> for <strong>rare fault and cyber-attack detection</strong>
+    in an imbalanced <strong>microgrid energy hub</strong>, combining causal multi-scale features, a <strong>purged 24-h chronological split</strong>, and an
+    <strong>Extra-Trees normal-vs-abnormal gate</strong>. Raised macro-F1 from <strong>0.598 to 0.625</strong> at equal accuracy (0.898) while keeping
+    <strong>0.989 normal-state recall</strong>; accepted at <strong>ICCIT 2026</strong>.
+  </p>
+</div>
+      <div class="research-card fade-up">
+  <div class="rc-org">Collaborative Research · 2025 - 2026</div>
+  <div class="rc-role">Research Collaborator</div>
+  <div class="rc-period">Uttara University & BUET, Bangladesh</div>
+  <p class="rc-desc">
+    Co-developed <strong>ML/DL cyber-attack detection frameworks</strong> for <strong>DC-DC boost converters</strong>, building a <strong>hybrid CNN-LSTM model</strong>
+    achieving <strong>98.59% accuracy</strong> and a <strong>lag-embedded XGBoost</strong> detector achieving <strong>96.09% accuracy</strong> under a leakage-free
+    <strong>purged chronological evaluation protocol</strong>. Detected <strong>four attack types</strong> (FDI, Replay, DoS, Covert), with results published in
+    <strong>two papers</strong> (PEEIACON 2026, Springer LNEE).
+  </p>
+</div>
+      <div class="research-card fade-up">
+  <div class="rc-org">Multi-Institution Collaboration · 2025 - 2026</div>
+  <div class="rc-role">Research Collaborator</div>
+  <div class="rc-period">Uttara University, BUET, RUET & AUST, Bangladesh</div>
+  <p class="rc-desc">
+    Co-developed <strong>MOPSO-optimized cascade control</strong> frameworks for <strong>DC-DC boost converters</strong>, benchmarking
+    <strong>Cascade-PI, Cascade-PID, SMC, and FCS-MPC</strong> against a single-loop baseline, then extending the study with
+    <strong>five metaheuristics</strong> (MOPSO, PSO, QPSO, DE, GA). Achieved settling times as low as <strong>2.65 ms</strong> and ripple
+    reduced to <strong>0.056 V</strong>, with results published in <strong>one IEEE conference paper</strong> (iCONEECT 2026).
+  </p>
+</div>
+<div class="research-card fade-up">
+  <div class="rc-org">Undergraduate Thesis · 2022 – 2024</div>
+  <div class="rc-role">Thesis Researcher</div>
+  <div class="rc-period">RUET · Supervisor: Prof. Dr. Md. Selim Hossain</div>
+  <p class="rc-desc">
+    Designed an <strong>FMCW radar simulation platform</strong> for <strong>Adaptive Cruise Control</strong>, modeling <strong>rain-clutter effects</strong> on
+    range/velocity estimation and applying <strong>CFAR-based clutter rejection</strong> to <strong>cut estimation errors by up to 50%</strong>,
+    detecting targets up to <strong>200 m</strong> with velocities as low as <strong>0.0083 m/s</strong>. Results published in <strong>two IEEE conference papers</strong> (ICCIT 2023, PEEIACON 2024) and a <strong>journal article</strong> (JESIT 2026).
+  </p>
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Publications</h2>
+    </div>
+    <div class="pub-list">
+      <div class="pub-group-title fade-up"><span>Journal Articles</span><span class="count">1</span></div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">J1</div>
+        <div>
+          <div class="pub-title">Enhancing FMCW Radar Accuracy for Adaptive Cruise Control Using CFAR Algorithms in Adverse Weather</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong>, I. H. Shibly & M. S. Hossain</div>
+          <div class="pub-venue">Journal of Electrical Systems and Information Technology, vol. 13, Art. no. 110 · Springer · 2026 · <span class="pub-doi">DOI: <a href="https://doi.org/10.1186/s43067-026-00414-1" target="_blank" rel="noopener">10.1186/s43067-026-00414-1</a></span></div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag highlighted">Springer</span>
+            <span class="pub-tag">FMCW Radar</span>
+            <span class="pub-tag">CFAR</span>
+            <span class="pub-tag">Adaptive Cruise Control</span>
+            <span class="pub-tag">Adverse Weather</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-group-title fade-up"><span>Book Chapters</span><span class="count">1</span></div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">B1</div>
+        <div>
+          <div class="pub-title">Machine Learning-Based Cyber-Attack Detection in DC-DC Boost Converters for Cyber-Physical Power Systems</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong> & S. F. B. Ahmed</div>
+          <div class="pub-venue">In <em>Innovations and Applications of Next-Gen Communications</em> (ERCICAM 2026), Lecture Notes in Electrical Engineering · Springer, Singapore · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">Springer</span>
+            <span class="pub-tag">Cyber-physical power systems</span>
+            <span class="pub-tag">Machine Learning</span>
+            <span class="pub-tag">Cyber-Attack Detection</span>
+            <span class="pub-tag">Smart Grid Security</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-group-title fade-up"><span>Conference Papers</span><span class="count">18</span></div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C18</div>
+        <div>
+          <div class="pub-title">Leakage-Aware Hierarchical Detection of Rare Faults and Cyber-Attacks in an Imbalanced Microgrid Energy Hub</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong>, C. S. Naimah, S. F. B. Ahmed, S. Karnine, N. Y. Tanisa & T. A. Nabil</div>
+          <div class="pub-venue">2026 29th Int. Conf. on Computer and Information Technology (ICCIT) · Cox's Bazar, Bangladesh · Dec. 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Accepted</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Microgrid</span>
+            <span class="pub-tag">Fault Diagnosis</span>
+            <span class="pub-tag">Cyber-Attack Detection</span>
+            <span class="pub-tag">Class Imbalance</span>
+            <span class="pub-tag">Hierarchical Learning</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C17</div>
+        <div>
+          <div class="pub-title">Hybrid CNN-LSTM-Based Cyber-Attack Detection in DC-DC Boost Converters for Cyber-Physical Power Systems</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong> & S. F. B. Ahmed</div>
+          <div class="pub-venue">2026 IEEE Int. Conf. on Power, Electrical, Electronics and Industrial Applications (PEEIACON) · Dhaka, Bangladesh · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Cyber-Attack Detection</span>
+            <span class="pub-tag">CNN–LSTM</span>
+            <span class="pub-tag">DC-DC Boost Converter</span>
+            <span class="pub-tag">Smart Grid Security</span>
+            <span class="pub-tag">Anomaly Detection</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C16</div>
+        <div>
+          <div class="pub-title">A Unified MOPSO-Optimized Cascade Control Framework for DC–DC Boost Converters: Comparative Study of PI, PID, SMC, and FCS-MPC</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong>, J. B. Asad, A. Das, M. S. Islam, M. M. H. Tusar & U. Mahapatra</div>
+          <div class="pub-venue">2026 1st Int. Conf. on Next-Generation Electrical & Electronics, Computer Systems, and Technologies (iCONEECT) · Dhaka, Bangladesh · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Cascade Control</span>
+            <span class="pub-tag">MOPSO</span>
+            <span class="pub-tag">Voltage Regulation</span>
+            <span class="pub-tag">Robustness Analysis</span>
+            <span class="pub-tag">Boost Converter</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C15</div>
+        <div>
+          <div class="pub-title">Multi-Metaheuristic Optimisation of Cascade Controllers for DC-DC Converters: A Comparative Study of PI, PID, and Sliding Mode Control</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong>, J. B. Asad, A. Das, M. S. Islam, M. M. H. Tusar & U. Mahapatra</div>
+          <div class="pub-venue">2026 2nd Int. Conf. on Advances in Computing, Communication, Electrical, and Smart Systems (iCACCESS) · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Cascade Control</span>
+            <span class="pub-tag">Metaheuristics</span>
+            <span class="pub-tag">DC-DC Converter</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C14</div>
+        <div>
+          <div class="pub-title">Leakage-Resistant Physics-Informed Learning for Multiclass Transmission-Line Fault Diagnosis</div>
+          <div class="pub-authors">S. Ahmmed, <strong>M. M. Zaman</strong>, M. M. Rahman, M. J. Khan & J. Alam</div>
+          <div class="pub-venue">2026 IEEE 5th Int. Conf. on Robotics, Automation, Artificial-Intelligence and Internet-of-Things (RAAICON) · Jashore, Bangladesh · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Fault Diagnosis</span>
+            <span class="pub-tag">Explainable Machine Learning</span>
+            <span class="pub-tag">Data Leakage</span>
+            <span class="pub-tag">Clarke Transform</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C13</div>
+        <div>
+          <div class="pub-title">Data-Driven Techno-Economic and Environmental Assessment of Rooftop Solar PV</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong>, S. F. B. Ahmed, M. M. Rahman, T. A. Nabil, U. S. Jisha & M. Jisan</div>
+          <div class="pub-venue">2026 IEEE 5th Int. Conf. on Robotics, Automation, Artificial-Intelligence and Internet-of-Things (RAAICON) · Jashore, Bangladesh · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Techno-Economic Analysis</span>
+            <span class="pub-tag">Rooftop Solar PV</span>
+            <span class="pub-tag">Urban Sustainability</span>
+            <span class="pub-tag">CO2 Mitigation</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C12</div>
+        <div>
+          <div class="pub-title">Simulation-Driven Techno-Economic and Environmental Assessment of a Grid-Independent Hybrid Microgrid: A Case Study of a Remote Sandbar Settlement</div>
+          <div class="pub-authors">J. B. Asad, <strong>M. M. Zaman</strong>, M. M. H. Tusar, A. Das, U. Mahapatra & M. S. Islam</div>
+          <div class="pub-venue">2026 IEEE Int. Conf. on Power, Electrical, Electronics and Industrial Applications (PEEIACON) · Dhaka, Bangladesh · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">hybrid renewable energy system</span>
+            <span class="pub-tag">battery energy storage system</span>
+            <span class="pub-tag">HOMER Pro</span>
+            <span class="pub-tag">techno-economic analysis</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C11</div>
+        <div>
+          <div class="pub-title">Solar Energy Utilization in Land-Scarce Cities: A Comparative Techno-Economic and Environmental Evaluation of HSIA Rooftop PV and Hatirjheel Floating PV Systems</div>
+          <div class="pub-authors">M. M. H. Tusar, M. S. Islam, J. B. Asad,  U. Mahapatra, A. Das & <strong>M. M. Zaman</strong></div>
+          <div class="pub-venue">2026 IEEE Int. Conf. on Power, Electrical, Electronics and Industrial Applications (PEEIACON) · Dhaka, Bangladesh · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Rooftop photovoltaic</span>
+            <span class="pub-tag">floating photovoltaic</span>
+            <span class="pub-tag">PVsyst</span>
+            <span class="pub-tag">HSIA Terminal 3</span>
+            <span class="pub-tag">urban solar energy</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C10</div>
+        <div>
+          <div class="pub-title">ESP32-Based Outage-Resilient Solar Tracking and IoT Energy Analytics</div>
+          <div class="pub-authors">M. W. Hossain, A. M. Masum, S. Mia, R. A. Riad, R. Paloan & <strong>M. M. Zaman</strong></div>
+          <div class="pub-venue">2026 IEEE 5th Int. Conf. on Robotics, Automation, Artificial-Intelligence and Internet-of-Things (RAAICON) · Jashore, Bangladesh · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Solar Tracking</span>
+            <span class="pub-tag">ESP32</span>
+            <span class="pub-tag">Off-Grid Power Systems</span>
+            <span class="pub-tag">Connectivity-Outage Resilience</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C9</div>
+        <div>
+          <div class="pub-title">SleepGuard: Multi-Modal Stacking Ensemble Learning for Four-Class Sleep Disorder Risk Stratification</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong> & S. F. B. Ahmed</div>
+          <div class="pub-venue">2026 IEEE Int. Women in Engineering (WIE) Conf. on Electrical and Computer Engineering (WIECON-ECE) · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Ensemble Learning</span>
+            <span class="pub-tag">Stacking</span>
+            <span class="pub-tag">Risk Stratification</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C8</div>
+        <div>
+          <div class="pub-title">SACRE-HD: Stability-Aware Calibration and Risk-Explicit Heart Disease Screening on Clinical Data</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong>, U. S. Jisha & M. Jisan</div>
+          <div class="pub-venue">2026 5th Int. Conf. on Innovations in Science, Engineering and Technology (ICISET) · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Calibration</span>
+            <span class="pub-tag">Machine Learning</span>
+            <span class="pub-tag">Clinical Data</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C7</div>
+        <div>
+          <div class="pub-title">Quantum Machine Learning for Voice Pathology Detection: A Comparative Study with Classical Machine Learning and 1D-CNN Models</div>
+          <div class="pub-authors">U. Mahapatra, M. M. H. Tusar, <strong>M. M. Zaman</strong>, J. B. Asad, M. S. Islam & A. Das</div>
+          <div class="pub-venue">2026 IEEE Int. Conf. on Signal Processing, Information, Communication and Systems (SPICSCON) · Natore, Bangladesh · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Voice pathology detection</span>
+            <span class="pub-tag">Saarbruecken Voice Database</span>
+            <span class="pub-tag">QSVC</span>
+            <span class="pub-tag">Angle-VQC</span>
+            <span class="pub-tag">QNN</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C6</div>
+        <div>
+          <div class="pub-title">Metamaterial-Inspired Four-Port Dual-Band MIMO Antenna with Defected Ground Decoupling for IoT and WLAN Applications</div>
+          <div class="pub-authors">M. S. Islam, A. Das, U. Mahapatra, M. M. H. Tusar, <strong>M. M. Zaman</strong> & J. B. Asad</div>
+          <div class="pub-venue">2026 IEEE Int. Conf. on Optics, Machine Learning and Emerging Technology (OMLET) · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">MIMO Antenna</span>
+            <span class="pub-tag">Metamaterial</span>
+            <span class="pub-tag">IoT / WLAN</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C5</div>
+        <div>
+          <div class="pub-title">PCF-SPR Sensor for Analyte Detection in the Visible to Near-IR Band with Enhanced Sensitivity</div>
+          <div class="pub-authors">A. Das, U. Mahapatra, M. S. Islam, <strong>M. M. Zaman</strong>, J. B. Asad & M. M. H. Tusar</div>
+          <div class="pub-venue">2026 IEEE Int. Conf. on Microwave, Antennas, RF and Sensors (MARSCON) · 2026</div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">In Press</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">PCF-SPR Sensor</span>
+            <span class="pub-tag">Photonic Crystal Fiber</span>
+            <span class="pub-tag">Sensitivity</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C4</div>
+        <div>
+          <div class="pub-title">Advancements in Radar Technology for Enhanced Adaptive Cruise Control Systems</div>
+          <div class="pub-authors"><strong>M. M. Zaman</strong>, I. H. Shibly, M. S. Hossain & M. S. R. Shanto</div>
+          <div class="pub-venue">2024 IEEE Int. Conf. on Power, Electrical, Electronics and Industrial Applications (PEEIACON) · Rajshahi, Bangladesh · 2024 · <span class="pub-doi">DOI: <a href="https://doi.org/10.1109/PEEIACON63629.2024.10800208" target="_blank" rel="noopener">10.1109/PEEIACON63629.2024.10800208</a></span></div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">FMCW Radar</span>
+            <span class="pub-tag">Adaptive Cruise Control</span>
+            <span class="pub-tag">Clutters</span>
+            <span class="pub-tag">Clutter Rejection</span>
+            <span class="pub-tag">CFAR</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C3</div>
+        <div>
+          <div class="pub-title">Optimizing Rooftop Solar PV Systems for Energy Efficiency in Urban Environments: A Case Study of Bangladesh</div>
+          <div class="pub-authors">M. Taheruzzaman, <strong>M. M. Zaman</strong> & C. S. Naimah</div>
+          <div class="pub-venue">2024 IEEE Int. Conf. on Power, Electrical, Electronics and Industrial Applications (PEEIACON) · Rajshahi, Bangladesh · 2024 · <span class="pub-doi">DOI: <a href="https://doi.org/10.1109/PEEIACON63629.2024.10800163" target="_blank" rel="noopener">10.1109/PEEIACON63629.2024.10800163</a></span></div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Energy Efficiency</span>
+            <span class="pub-tag">Rooftop Solar PV</span>
+            <span class="pub-tag">Renewable Energy Sources</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C2</div>
+        <div>
+          <div class="pub-title">Performance Analysis of Highway Vehicle Tracking Using Different Object Trackers</div>
+          <div class="pub-authors">S. R. Shanto, S. M. Al Razi, S. Hossain, S. S. Islam & <strong>M. M. Zaman</strong></div>
+          <div class="pub-venue">2024 IEEE Int. Conf. on Power, Electrical, Electronics and Industrial Applications (PEEIACON) · Rajshahi, Bangladesh · 2024 · <span class="pub-doi">DOI: <a href="https://doi.org/10.1109/PEEIACON63629.2024.10800074" target="_blank" rel="noopener">10.1109/PEEIACON63629.2024.10800074</a></span></div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">Doppler Effect</span>
+            <span class="pub-tag">Object Tracker</span>
+            <span class="pub-tag">GGIW-PHD Tracker</span>
+            <span class="pub-tag">GM-PHD Tracker</span>
+            <span class="pub-tag">Occlusion Analysis</span>
+          </div>
+        </div>
+      </div>
+      <div class="pub-item fade-up">
+        <div class="pub-num">C1</div>
+        <div>
+          <div class="pub-title">Performance Analysis of Adaptive Cruise Control Using Frequency Modulated Continuous Wave Radar Under Rain Clutter</div>
+          <div class="pub-authors">I. H. Shibly, <strong>M. M. Zaman</strong>, M. S. Hossain & M. M. S. Hasan</div>
+          <div class="pub-venue">2023 26th Int. Conf. on Computer and Information Technology (ICCIT) · Cox's Bazar, Bangladesh · 2023 · <span class="pub-doi">DOI: <a href="https://doi.org/10.1109/ICCIT60459.2023.10441169" target="_blank" rel="noopener">10.1109/ICCIT60459.2023.10441169</a></span></div>
+          <div class="pub-tags">
+            <span class="pub-tag highlighted">Published</span>
+            <span class="pub-tag highlighted">IEEE</span>
+            <span class="pub-tag">FMCW Radar</span>
+            <span class="pub-tag">Doppler Shift</span>
+            <span class="pub-tag">Ghost Effect</span>
+            <span class="pub-tag">Clutter Mitigation</span>
+            <span class="pub-tag">FMSK Modulation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">05</span>
+      <h2 class="section-title">University Projects</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card fade-up">
+        <div class="pc-icon"><img src="solar-iot-framed.jpg" alt="IoT solar monitoring prototype"></div>
+        <div class="pc-title">IoT-Based Solar Power Monitoring and Fault Detection</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);margin:-0.2rem 0 0.6rem">Supervised Undergraduate Project · Uttara University</div>
+        <p class="pc-desc">An ESP32-based prototype that measures PV voltage, current, temperature, and irradiance in real time, streams the data over Wi-Fi to a cloud dashboard, and flags abnormal operating conditions such as shading and soiling.</p>
+        <div class="pc-stack">
+          <span class="stack-tag">ESP32</span>
+          <span class="stack-tag">IoT</span>
+          <span class="stack-tag">Solar PV</span>
+          <span class="stack-tag">Cloud Dashboard</span>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="pc-icon">👣</div>
+        <div class="pc-title">Footstep-Based Energy Harvesting System</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);margin:-0.2rem 0 0.6rem">Supervised Undergraduate Project · Uttara University · 2025</div>
+        <p class="pc-desc">A prototype that converts the mechanical energy of footsteps into electrical energy for low-power applications, illustrating energy harvesting in busy public spaces.</p>
+        <div class="pc-stack">
+          <span class="stack-tag">Energy Harvesting</span>
+          <span class="stack-tag">Renewable Energy</span>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="pc-icon">🌦️</div>
+        <div class="pc-title">IoT-Driven Weather Monitoring System</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);margin:-0.2rem 0 0.6rem">Supervised Undergraduate Project · Uttara University · 2025</div>
+        <p class="pc-desc">A low-cost IoT system that monitors local weather conditions and makes the readings available for remote viewing, aimed at sustainable environmental monitoring.</p>
+        <div class="pc-stack">
+          <span class="stack-tag">IoT</span>
+          <span class="stack-tag">Sensors</span>
+                    <span class="stack-tag">Remote Monitoring</span>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="pc-icon"><img src="home-automation.jpg" alt="Multi-control home automation prototype"></div>
+        <div class="pc-title">Multi-Control Home Automation</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);margin:-0.2rem 0 0.6rem">Supervised Undergraduate Project · Uttara University · 2026</div>
+        <p class="pc-desc">A home automation system that lets household appliances be operated through multiple control methods from a single platform.</p>
+        <div class="pc-stack">
+          <span class="stack-tag">Embedded Systems</span>
+          <span class="stack-tag">IoT</span>
+          <span class="stack-tag">Automation</span>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="pc-icon"><img src="dc-motor-speed-control.jpg" alt="Temperature-based DC motor speed control setup"></div>
+        <div class="pc-title">Temperature-Based DC Motor Speed Control</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);margin:-0.2rem 0 0.6rem">Course Project · RUET</div>
+        <p class="pc-desc">An Arduino Uno-based system that adjusts the speed of a DC motor according to the temperature measured by a sensor.</p>
+        <div class="pc-stack">
+          <span class="stack-tag">Arduino Uno</span>
+                    <span class="stack-tag">DC Motor</span>
+          <span class="stack-tag">Temperature Sensor</span>
+        </div>
+      </div>
+      <div class="project-card fade-up">
+        <div class="pc-icon"><iframe src="https://www.youtube-nocookie.com/embed/98zDBAIcMY0" title="Buck-Boost Converter Circuit with 555 Timer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <div class="pc-title">Buck-Boost Converter with a 555 Timer</div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);margin:-0.2rem 0 0.6rem">Course Project · RUET</div>
+        <p class="pc-desc">A hardware buck-boost DC-DC converter circuit in which a 555 timer generates the switching signal.</p>
+        <div class="pc-stack">
+          <span class="stack-tag">Power Electronics</span>
+          <span class="stack-tag">DC-DC Converter</span>
+          <span class="stack-tag">555 Timer</span>
+          <span class="stack-tag">Hardware</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROFESSIONAL EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Experiences</h2>
+    </div>
+    <div class="exp-list">
+            <div class="exp-item fade-up">
+        <div class="exp-period">Jun. 2026 – Present</div>
+        <div>
+          <div class="exp-role">Senior Lecturer | Department of EEE</div>
+          <div class="exp-org">Uttara University, Bangladesh</div>
+          <ul class="exp-bullets">
+            <li>Teach undergraduate theory and laboratory courses, including Power Electronics, Electrical Machines, Electronic Circuits, and Solid State Devices.</li>
+            <li>Supervise undergraduate theses and capstone projects in machine learning, IoT, embedded systems, and renewable energy.</li>
+            <li>Contribute to outcome-based education (OBE) curriculum development and accreditation activities of the department.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item fade-up">
+        <div class="exp-period">Jan. 2024 – May 2026</div>
+        <div>
+          <div class="exp-role">Lecturer | Department of EEE</div>
+          <div class="exp-org">Uttara University, Bangladesh</div>
+          <ul class="exp-bullets">
+            <li>Taught Electronic Circuits II, Electrical Machines I and II, Power Electronics, and laboratory courses in Control Systems, Digital Electronics, and Industrial &amp; Power Electronics.</li>
+            <li>Developed and updated course materials in line with outcome-based education.</li>
+            <li>Advised students on academic progress, research, and career development.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item fade-up">
+        <div class="exp-period">Apr. 2022</div>
+        <div>
+          <div class="exp-role">Trainee Engineer</div>
+          <div class="exp-org">Ghorashal Training Center (BPDB), Bangladesh</div>
+          <ul class="exp-bullets">
+            <li>Completed industrial training on power plant operation and maintenance.</li>
+            <li>Observed the operation of large electrical machines, protection systems, and plant safety practices.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gallery-item fade-up">
+        <img src="solar-iot-framed.jpg" alt="IoT solar power monitoring prototype" loading="lazy">
+        <figcaption><strong>IoT Solar Power Monitoring</strong>ESP32-based prototype with solar panels, a battery pack and sensors on one board. Supervised undergraduate project, Uttara University.</figcaption>
+      </figure>
+      <figure class="gallery-item fade-up">
+        <img src="latex-seminar-talk.jpg" alt="Md Maniruz Zaman presenting the seminar Writing with LaTeX using Overleaf" loading="lazy">
+        <figcaption><b>Keynote speaker</b> at the CRT seminar &ldquo;Writing with LaTeX using Overleaf&rdquo;, Uttara University, attended by deans, chairs and 45+ faculty members.</figcaption>
+      </figure>
+      <figure class="gallery-item fade-up">
+        <img src="obe-training.jpg" alt="Group photo from the accreditation and OBE training session at Uttara University" loading="lazy">
+        <figcaption>Took part in the <b>Training Session on Accreditation, OBE-Based Curriculum &amp; OBE Practice</b> at Uttara University.</figcaption>
+      </figure>
+      <figure class="gallery-item fade-up">
+        <img src="ats-expo.jpg" alt="Group photo at ATS Expo 2024 by Walton, International Convention City Bashundhara" loading="lazy">
+        <figcaption>Visited <b>ATS Expo 2024 by Walton</b> at ICCB, Dhaka, exploring the latest in automation and technology.</figcaption>
+      </figure>
+      <figure class="gallery-item fade-up">
+        <img src="suswa-scholarship.jpg" alt="Md Maniruz Zaman hosting the SUSWA 17th Annual Scholarship Programme 2025" loading="lazy">
+        <figcaption>Hosted the <b>17th Annual Scholarship Programme 2025</b> as Organizing Secretary of SUSWA (Sondhanpur Union Students&rsquo; Welfare Association).</figcaption>
+      </figure>
+      <figure class="gallery-item fade-up">
+        <img src="machine-lab.jpg" alt="Md Maniruz Zaman guiding students in the Electrical Machine Laboratory at Uttara University" loading="lazy">
+        <figcaption>Conducting the <b>Electrical Machine Laboratory</b>, guiding students through hands-on machine experiments at Uttara University.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-tagline">
+          Open to <em>PhD opportunities</em><br>across the United States.
+        </div>
+        <p class="contact-sub">
+          I am applying for PhD programs starting in Fall 2027. If you lead a group working on power electronics,
+          cyber-physical power systems, or machine learning for energy systems, I would welcome the opportunity to
+          discuss research opportunities in your lab.
+        </p>
+      </div>
+      <div class="contact-links fade-up">
+        <a href="mailto:maniruzn@gmail.com" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">Email</span>
+            <span class="cl-value">maniruzn@gmail.com</span>
+          </div>
+        </a>
+        <a href="mailto:maniruz.zaman@uttarauniversity.edu.bd" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">University Email</span>
+            <span class="cl-value">maniruz.zaman@uttarauniversity.edu.bd</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/maniruz-zaman/" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">LinkedIn</span>
+            <span class="cl-value">linkedin.com/in/maniruz-zaman</span>
+          </div>
+        </a>
+        <a href="https://github.com/maniruzn" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">GitHub</span>
+            <span class="cl-value">github.com/maniruzn</span>
+          </div>
+        </a>
+        <a href="https://scholar.google.com/citations?user=AYzR3loAAAAJ&hl=en" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">Google Scholar</span>
+            <span class="cl-value">Google Scholar profile</span>
+          </div>
+        </a>
+        <a href="https://www.youtube.com/@Three.1416" class="contact-link">
+          <div class="cl-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+          </div>
+          <div>
+            <span class="cl-label">YouTube</span>
+            <span class="cl-value">youtube.com/@Three.1416</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- VISITORS -->
 <section class="visitors">
   <div class="visitors-title">Visitors by Country</div>
@@ -153,14 +1831,33 @@
 <script>
   // Scroll-triggered fade-up animations
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
+    entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
-        setTimeout(() => { entry.target.classList.add('visible'); }, 80);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.1 });
+
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 120) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
 </script>
 </body>
 </html>
